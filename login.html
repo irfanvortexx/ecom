@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<style>
+/* ===== BODY ===== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── RESET ── */
+*, *::before, *::after {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --brick:      #b64b2c;
+    --deep:       #8b3c23;
+    --ember:      #d4612e;
+    --gold:       #d4973a;
+    --gold-light: #f5d48a;
+    --cream:      #fdf6ee;
+    --sand:       #f5ede3;
+    --border:     #e8ddd3;
+    --text:       #2a201a;
+    --muted:      #9a8070;
+}
+
+/* ── BODY / BACKGROUND ── */
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--cream);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* REMOVED overflow: hidden — was clipping content on small screens */
+    position: relative;
+}
+
+/* ── ANIMATED BACKGROUND ORBS ── */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(212,151,58,0.22) 0%, transparent 70%);
+    top: -120px; left: -100px;
+    animation: orbDrift1 12s ease-in-out infinite alternate;
+}
+
+body::after {
+    width: 440px; height: 440px;
+    background: radial-gradient(circle, rgba(182,75,44,0.18) 0%, transparent 70%);
+    bottom: -120px; right: -80px;
+    animation: orbDrift2 10s ease-in-out infinite alternate;
+}
+
+@keyframes orbDrift1 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(60px, 40px) scale(1.15); }
+}
+
+@keyframes orbDrift2 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-50px, -35px) scale(1.1); }
+}
+
+/* ── FLOATING GRAIN TEXTURE ── */
+.grain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.032;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 180px;
+}
+
+/* ── LOGIN WRAPPER ── */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── LOGIN CARD ── */
+.login-card {
+    background: rgba(255, 252, 248, 0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 3rem 2.8rem 2.8rem;
+    border-radius: 28px;
+    border: 1px solid rgba(232,221,211,0.9);
+    box-shadow:
+        0 2px 4px rgba(46,26,18,0.04),
+        0 8px 24px rgba(46,26,18,0.08),
+        0 32px 64px rgba(46,26,18,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.95);
+    width: 100%;
+    max-width: 440px;       /* slightly wider for comfort */
+    text-align: center;
+    animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ── LOGO MARK ── */
+.login-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px; height: 62px;
+    background: linear-gradient(135deg, var(--brick), var(--ember));
+    border-radius: 18px;
+    font-size: 1.75rem;
+    margin-bottom: 1.6rem;
+    box-shadow: 0 8px 20px rgba(182,75,44,0.35);
+    animation: logoPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+@keyframes logoPop {
+    from { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ── BRAND NAME ── */
+.login-brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    animation: fadeUp 0.6s ease 0.4s both;
+}
+
+/* ── HEADING ── */
+.login-card h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.15;
+    animation: fadeUp 0.6s ease 0.45s both;
+}
+
+.login-card h2 span { color: var(--brick); }
+
+/* ── SUB TEXT ── */
+.login-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease 0.5s both;
+}
+
+/* ── DIVIDER ── */
+.login-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 auto 2rem;
+    animation: fadeUp 0.6s ease 0.52s both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ── FORM ── */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeUp 0.6s ease 0.55s both;
+}
+
+/* ── INPUT WRAPPER ── */
+.input-wrap {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: var(--muted);
+    pointer-events: none;
+    transition: color 0.2s;
+    z-index: 1;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 0.9rem 2.8rem 0.9rem 2.8rem;   /* right padding for toggle button */
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: rgba(255,255,255,0.85);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+    transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease,
+        transform 0.22s ease;
+}
+
+.login-card input::placeholder {
+    color: #c4b0a4;
+    font-weight: 300;
+}
+
+.login-card input:focus {
+    border-color: var(--brick);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(182,75,44,0.1), 0 2px 8px rgba(182,75,44,0.08);
+    transform: translateY(-1px);
+}
+
+.input-wrap:focus-within .input-icon { color: var(--brick); }
+
+/* ── SHOW PASSWORD TOGGLE ── */
+.toggle-pw {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 0.2rem;
+    transition: color 0.2s;
+    width: auto !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    line-height: 1;
+}
+.toggle-pw:hover {
+    color: var(--brick);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ── LOGIN BUTTON ── */
+.login-card button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--brick) 0%, var(--ember) 100%);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    box-shadow: 0 6px 20px rgba(182,75,44,0.4);
+    transition:
+        transform 0.22s cubic-bezier(0.22,1,0.36,1),
+        box-shadow 0.22s ease,
+        background 0.22s ease;
+    position: relative;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+/* Shimmer sweep */
+.login-card button[type="submit"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg,
+        transparent 25%,
+        rgba(255,255,255,0.22) 45%,
+        transparent 65%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.login-card button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(182,75,44,0.48);
+    background: linear-gradient(135deg, var(--ember) 0%, var(--brick) 100%);
+}
+
+.login-card button[type="submit"]:hover::after { transform: translateX(100%); }
+
+.login-card button[type="submit"]:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 4px 12px rgba(182,75,44,0.3);
+}
+
+/* ── ERROR MESSAGE ── */
+.error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: #fdf0ee;
+    border: 1.5px solid #f5c6be;
+    border-radius: 10px;
+    color: var(--brick);
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    animation: shakeIn 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    margin-bottom: 0.5rem;
+}
+
+.error::before { content: '⚠️'; font-size: 0.9rem; }
+
+@keyframes shakeIn {
+    0%   { opacity: 0; transform: translateX(-12px); }
+    40%  { transform: translateX(8px); }
+    70%  { transform: translateX(-5px); }
+    100% { opacity: 1; transform: none; }
+}
+
+/* ── FOOTER LINK ── */
+.login-footer {
+    margin-top: 1.8rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    animation: fadeUp 0.6s ease 0.7s both;
+}
+
+.login-footer a {
+    color: var(--brick);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.18s;
+}
+
+.login-footer a:hover { color: var(--deep); }
+
+/* ── SECURITY BADGE ── */
+.security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    opacity: 0.7;
+    animation: fadeUp 0.6s ease 0.75s both;
+}
+
+.security-badge::before { content: '🔒'; font-size: 0.8rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+    .login-container { padding: 1.2rem; }
+
+    .login-card {
+        padding: 2.2rem 1.6rem 2rem;
+        border-radius: 22px;
+    }
+
+    .login-card h2 { font-size: 1.8rem; }
+
+    .login-card input {
+        font-size: 0.9rem;
+        padding: 0.8rem 2.6rem 0.8rem 2.6rem;
+    }
+}
+
+/* ── SELECTION COLOR ── */
+::selection { background: rgba(182,75,44,0.15); color: var(--deep); }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-card">
+    <h2>Admin Login</h2>
+    <!-- Example of error message -->
+    <!-- <p class="error">Invalid username or password</p> -->
+    <form method="POST">
+      <input id="username" name="username" placeholder="Username" required>
+      <input id="password" name="password" type="password" placeholder="Password" required autocomplete="off">
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

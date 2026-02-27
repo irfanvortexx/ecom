@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sree Ponnatchiamman Traders · Quality since 2010</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+/* ═══════════════════════════════════════════════════════════════
+   SREE PONNATCHIAMMAN TRADERS — Professional CSS
+   Warm luxury meets South Indian trading heritage
+   Fonts: Cormorant Garamond (display) + DM Sans (body)
+═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+/* ── RESET & BASE ── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --brick:       #b64b2c;
+    --deep:        #8b3c23;
+    --ember:       #d4612e;
+    --gold:        #d4973a;
+    --gold-light:  #f0c878;
+    --cream:       #fdf8f2;
+    --warm-white:  #fff9f4;
+    --sand:        #f5ede3;
+    --stone:       #e8ddd3;
+    --text:        #2a201a;
+    --text-mid:    #5c4840;
+    --text-muted:  #9a8070;
+    --border:      #e8ddd3;
+
+    --radius-sm:   10px;
+    --radius-md:   20px;
+    --radius-lg:   32px;
+    --radius-xl:   48px;
+
+    --shadow-sm:   0 2px 8px rgba(46,26,18,0.06);
+    --shadow-md:   0 8px 24px rgba(46,26,18,0.09);
+    --shadow-lg:   0 20px 50px rgba(46,26,18,0.12);
+    --shadow-glow: 0 0 40px rgba(182,75,44,0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ── SCROLL REVEAL SETUP ── */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1),
+                transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1),
+                transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1),
+                transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-right.visible { opacity: 1; transform: none; }
+
+/* Stagger children */
+.stagger > * { transition-delay: 0s; }
+.stagger > *:nth-child(1) { transition-delay: 0.05s; }
+.stagger > *:nth-child(2) { transition-delay: 0.12s; }
+.stagger > *:nth-child(3) { transition-delay: 0.19s; }
+.stagger > *:nth-child(4) { transition-delay: 0.26s; }
+.stagger > *:nth-child(5) { transition-delay: 0.33s; }
+.stagger > *:nth-child(6) { transition-delay: 0.40s; }
+
+/* ── HEADER & NAVIGATION CSS (UPDATED TO MATCH IMAGE) ── */
+header {
+    background: #fff9f0;
+    padding: 0.8rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #e0d5c5;
+}
+
+.logo-area h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #8b3c23;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.logo-area .est {
+    font-size: 0.7rem;
+    color: #9a8070;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: 0.03em;
+    margin-top: 2px;
+}
+
+nav ul {
+    display: flex;
+    gap: 0.2rem;
+    list-style: none;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline-block;
+}
+
+nav ul li a,
+nav ul li a[href="/products"] {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #4a3a30;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    background: transparent;
+    display: inline-block;
+    text-decoration: none !important;
+    font-family: 'DM Sans', sans-serif;
+    border: none;
+    outline: none;
+}
+
+nav ul li a::after {
+    display: none !important;
+}
+
+nav ul li a:hover,
+nav ul li a[href="/products"]:hover {
+    color: #b64b2c;
+    background: transparent;
+    transform: none;
+}
+
+nav ul li a.active {
+    color: #b64b2c;
+    background: transparent;
+    font-weight: 600;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #b64b2c;
+    padding: 0.3rem;
+}
+
+.cart-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #4a3a30;
+}
+
+.cart-icon i {
+    font-size: 1.2rem;
+}
+
+.cart-count {
+    display: none;
+}
+
+/* ── RESPONSIVE HEADER ── */
+@media (max-width: 900px) {
+    header {
+        padding: 0.8rem 1.5rem;
+    }
+    
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #fff9f0;
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid #e0d5c5;
+        margin-top: 0.5rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    
+    nav ul.show {
+        display: flex;
+    }
+    
+    nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    nav ul li a,
+    nav ul li a[href="/products"] {
+        display: block;
+        padding: 0.8rem;
+        width: 100%;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+}
+
+@media (max-width: 500px) {
+    header {
+        padding: 0.8rem 1.2rem;
+    }
+    
+    .logo-area h1 {
+        font-size: 1.3rem;
+    }
+    
+    .logo-area .est {
+        font-size: 0.65rem;
+    }
+}
+/* ── SECTIONS ── */
+section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+    scroll-margin-top: 80px;
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    line-height: 1.2;
+}
+
+.section-title::before {
+    content: '';
+    display: block;
+    width: 6px;
+    min-width: 6px;
+    height: 2.2rem;
+    background: linear-gradient(to bottom, var(--gold), var(--gold-light));
+    border-radius: 4px;
+    box-shadow: 0 0 12px rgba(212,151,58,0.4);
+}
+
+/* ── HERO ── */
+#home {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+}
+
+.hero-text h2,
+.hero-text h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 3.6rem;
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--text);
+    animation: heroFadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+}
+
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.hero-text h3 { color: var(--brick); }
+
+.subhead {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--text-mid);
+    animation: heroFadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.35s both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    animation: heroFadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.5s both;
+}
+
+.btn-primary {
+    background: var(--brick);
+    border: none;
+    color: #fff;
+    padding: 0.85rem 2.2rem;
+    border-radius: 60px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.97rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(182,75,44,0.38);
+    transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+}
+
+.btn-primary:hover { background: var(--deep); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(182,75,44,0.42); }
+.btn-primary:hover::after { transform: translateX(100%); }
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--brick);
+    color: var(--brick);
+    padding: 0.85rem 2.2rem;
+    border-radius: 60px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.97rem;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+.btn-secondary:hover {
+    background: var(--brick);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(182,75,44,0.3);
+}
+
+.hero-visual {
+    position: relative;
+    animation: heroFadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.15s both;
+}
+
+.hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: calc(var(--radius-xl) + 12px);
+    background: radial-gradient(ellipse at center, rgba(212,151,58,0.2) 0%, transparent 70%);
+    z-index: 0;
+}
+
+.hero-visual img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.4s ease;
+}
+.hero-visual:hover img { transform: scale(1.015); }
+
+/* ── PRODUCTS GRID ── */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.8rem;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
+                box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(182,75,44,0.08);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.product-card:hover img { transform: scale(1.05); }
+
+.product-card .card-body {
+    padding: 1.2rem 1.4rem 1.4rem;
+}
+
+.product-card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+}
+
+.product-card .subtitle {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+}
+
+.product-card .price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brick);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.add-to-cart-btn {
+    margin-top: 0.9rem;
+    width: 100%;
+    background: var(--sand);
+    border: 1.5px solid var(--border);
+    color: var(--brick);
+    padding: 0.6rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+.add-to-cart-btn:hover {
+    background: var(--brick);
+    color: #fff;
+    border-color: var(--brick);
+    transform: translateY(-1px);
+}
+
+/* Gallery Section */
+#gallery {
+    padding: 4rem 2rem;
+    background: #f8f9fa;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: block;
+    border: none;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gallery-container img:nth-child(1) { animation-delay: 0.1s; }
+.gallery-container img:nth-child(2) { animation-delay: 0.2s; }
+.gallery-container img:nth-child(3) { animation-delay: 0.3s; }
+.gallery-container img:nth-child(4) { animation-delay: 0.4s; }
+.gallery-container img:nth-child(5) { animation-delay: 0.5s; }
+.gallery-container img:nth-child(6) { animation-delay: 0.6s; }
+
+/* ── HOW IT WORKS STEPS ── */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.step {
+    background: #fff;
+    padding: 2.2rem 1.5rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.step::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--brick), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.step:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--stone); }
+.step:hover::before { transform: scaleX(1); }
+
+.step i {
+    font-size: 2.4rem;
+    color: var(--brick);
+    margin-bottom: 1rem;
+    display: block;
+    transition: transform 0.3s ease;
+}
+.step:hover i { transform: scale(1.15) rotate(-5deg); }
+
+/* ── DEALERS SECTION ── */
+.dealers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.4rem;
+}
+
+.dealer-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dealer-card::after {
+    content: '🤝';
+    position: absolute;
+    top: -8px; right: 16px;
+    font-size: 2.8rem;
+    opacity: 0.06;
+    transition: opacity 0.3s;
+}
+.dealer-card:hover::after { opacity: 0.12; }
+
+.dealer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(182,75,44,0.2);
+}
+
+.dealer-card .dealer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dealer-card .dealer-name::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dealer-card .dealer-location {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.dealer-card .dealer-location::before { content: '📍'; font-size: 0.85rem; }
+
+.dealer-card .dealer-contact {
+    margin-top: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--sand);
+    color: var(--brick);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 40px;
+    text-decoration: none;
+    width: fit-content;
+    transition: background 0.18s, transform 0.18s;
+    border: 1.5px solid var(--border);
+}
+.dealer-card .dealer-contact::before { content: '📞'; font-size: 0.8rem; }
+.dealer-card .dealer-contact:hover {
+    background: var(--brick);
+    color: #fff;
+    border-color: var(--brick);
+    transform: translateY(-1px);
+}
+
+#dealers p {
+    display: none !important;
+}
+
+/* ── STOCK SECTION ── */
+.stock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+}
+
+.stock-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stock-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.stock-card .stock-info { flex: 1; }
+
+.stock-card .stock-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.stock-card .stock-qty {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+}
+
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 40px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.stock-badge.available {
+    background: #e8f7ed;
+    color: #1a7a3c;
+    border: 1.5px solid #b8e8c8;
+}
+
+.stock-badge.available::before { content: '●'; color: #27ae60; font-size: 0.6rem; animation: blink 2s infinite; }
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+}
+
+.stock-badge.out-of-stock {
+    background: #fcecea;
+    color: #c0392b;
+    border: 1.5px solid #f5c0bb;
+}
+.stock-badge.out-of-stock::before { content: '●'; color: #c0392b; font-size: 0.6rem; }
+
+.stock-badge.low-stock {
+    background: #fff8e6;
+    color: #b7860a;
+    border: 1.5px solid #f0d888;
+}
+.stock-badge.low-stock::before { content: '●'; color: #e8a83a; font-size: 0.6rem; animation: blink 1s infinite; }
+
+#stock p {
+    display: none !important;
+}
+
+/* ── TWO COLUMN ── */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+/* ── CONTACT ── */
+.contact-info .info-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    align-items: flex-start;
+    padding: 1.2rem;
+    background: #fff;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease;
+}
+.contact-info .info-item:hover { transform: translateX(4px); }
+
+.info-item i {
+    font-size: 1.4rem;
+    color: var(--brick);
+    width: 2rem;
+    flex-shrink: 0;
+}
+
+.map-placeholder {
+    background: linear-gradient(145deg, #d5cdc4, #c4b8ae);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    cursor: pointer;
+    min-height: 260px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+}
+.map-placeholder:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ── REVIEWS ── */
+.rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem 2rem;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    width: fit-content;
+}
+
+.big-rating {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--brick);
+    line-height: 1;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.review-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 1.8rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.reviewer {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.reviewer i { font-size: 2.2rem; color: #a07860; }
+
+.stars {
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 0.6rem;
+    font-size: 1rem;
+}
+
+/* ── ABOUT STATS ── */
+.about-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.about-stat {
+    background: #fff;
+    padding: 1.8rem 1.5rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    flex: 1;
+    min-width: 130px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.about-stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.about-stat strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    color: var(--brick);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+/* ── FOOTER ── */
+footer {
+    background: #1e1511;
+    color: #e0d0c4;
+    padding: 4rem 2.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--brick), var(--gold), var(--brick));
+}
+
+.footer-grid {
+    max-width: 1300px;
+    margin: 0 auto 3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+}
+
+.footer-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+}
+
+.footer-col a {
+    display: block;
+    color: #a09080;
+    text-decoration: none;
+    margin: 0.45rem 0;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: color 0.18s, transform 0.18s;
+}
+
+.footer-col a:hover {
+    color: #fff;
+    text-decoration: none;
+    transform: translateX(4px);
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 1.5rem;
+    color: #7a6a60;
+    font-size: 0.85rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* ── CART SIDEBAR ── */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 380px;
+    height: 100%;
+    background: var(--warm-white);
+    box-shadow: -12px 0 40px rgba(0,0,0,0.12);
+    transition: right 0.35s cubic-bezier(0.22,1,0.36,1);
+    padding: 2rem 1.8rem;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.cart-sidebar.open { right: 0; }
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30,15,10,0.4);
+    z-index: 199;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(4px);
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.cart-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--text);
+}
+.close-cart {
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.18s, transform 0.18s;
+}
+.close-cart:hover { color: var(--brick); transform: scale(1.1); }
+
+.cart-items {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.cart-items li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    gap: 0.5rem;
+}
+
+.cart-total {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border);
+}
+
+.whatsapp-checkout {
+    background: #25D366;
+    color: #fff;
+    border: none;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(37,211,102,0.35);
+    transition: background 0.18s, transform 0.18s;
+}
+.whatsapp-checkout:hover {
+    background: #1dad56;
+    transform: translateY(-2px);
+}
+
+/* ── FLOATING BADGE ── */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--sand);
+    border: 1.5px solid var(--border);
+    border-radius: 40px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 1.2rem;
+    animation: heroFadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.1s both;
+}
+.hero-badge span { color: var(--brick); }
+
+/* ── DIVIDER ORNAMENT ── */
+.ornament-divider {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 8px;
+    margin: 1rem 0 2.5rem;
+    opacity: 0.5;
+}
+
+/* ── WHATSAPP FLOATING BUTTON ── */
+.whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+    z-index: 150;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: floatWA 3s ease-in-out infinite;
+}
+
+@keyframes floatWA {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+}
+.whatsapp-float:hover {
+    box-shadow: 0 10px 30px rgba(37,211,102,0.5);
+    animation: none;
+    transform: scale(1.1);
+}
+
+/* ── SCROLL INDICATOR ── */
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-top: 3rem;
+    animation: fadeIn 1.2s 1s both;
+}
+.scroll-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--brick);
+    border-radius: 50%;
+    animation: scrollBounce 1.4s infinite;
+}
+@keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(8px); opacity: 0.4; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+    #gallery {
+        padding: 3rem 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    .gallery-container {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 900px) {
+    #home { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-text h2, .hero-text h3 { font-size: 2.8rem; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .review-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .dealers-grid { grid-template-columns: 1fr 1fr; }
+    .stock-grid { grid-template-columns: 1fr 1fr; }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #fff9f0;
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid #e0d5c5;
+        margin-top: 0.5rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+    }
+    
+    nav ul.show {
+        display: flex;
+    }
+    
+    nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    nav ul li a {
+        display: block;
+        padding: 0.8rem;
+    }
+    
+    .menu-toggle { display: block; }
+}
+
+@media (max-width: 768px) {
+    #gallery {
+        padding: 2.5rem 1rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 0 0.5rem;
+    }
+    
+    .gallery-container img {
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .gallery-container img:hover {
+        transform: scale(1.02);
+    }
+}
+
+@media (max-width: 500px) {
+    header { padding: 0.8rem 1.2rem; }
+    section { padding: 3.5rem 1.2rem; }
+    .steps { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .gallery-container { grid-template-columns: repeat(2, 1fr); }
+    .section-title { font-size: 1.9rem; }
+    .hero-text h2, .hero-text h3 { font-size: 2.2rem; }
+    .dealers-grid { grid-template-columns: 1fr; }
+    .stock-grid { grid-template-columns: 1fr; }
+    .cart-sidebar { width: 100%; right: -100%; }
+}
+
+@media (max-width: 480px) {
+    .gallery-container {
+        gap: 0.8rem;
+    }
+    
+    .gallery-container img {
+        border-radius: 10px;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* ── SELECTION COLOR ── */
+::selection { background: rgba(182,75,44,0.18); color: var(--deep); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <h1>Sree Ponnatchiamman Traders</h1>
+        <div class="est">Est. 2010 · Sivagiri <span><i class="fas fa-store-alt"></i> Tirunelveli</span></div>
+    </div>
+    <nav>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+        <ul id="navMenu">
+            <li><a class="nav-link active" data-section="home">Home</a></li>
+            <a href="/products" style="color:rgb(0, 0, 0);">Products</a>
+            <li><a class="nav-link" data-section="gallery">Gallery</a></li>
+            <li><a class="nav-link" data-section="dealers">Dealers</a></li>
+            <li><a class="nav-link" data-section="delivery">Delivery</a></li>
+            <li><a class="nav-link" data-section="stock">Stock</a></li>
+            <li><a class="nav-link" data-section="reviews">Reviews</a></li>
+            <li><a class="nav-link" data-section="contact">Contact</a></li>
+            <li><a class="nav-link" data-section="about">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="home">
+    <div class="hero-text">
+        <h2>Quality Goods, <br>Trusted Always</h2>
+        <div class="subhead">Your reliable trading partner for wholesale and retail supplies across Tamil Nadu. With over a decade of experience serving Tirunelveli and surrounding regions, we are committed to delivering consistent quality,</div>
+        <p>honest pricing, and dependable service you can trust—every time.</p>
+        <div class="hero-buttons">
+            <button class="btn-primary" id="placeOrderHero"><i class="fas fa-shopping-cart"></i> Place an Order</button>
+            <button class="btn-secondary" id="viewProductsHero"><i class="fas fa-box"></i> View Products</button>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <img src="static/uploads/home.jpeg" alt="Spices and grains at market" style="object-position: center;">
+    </div>
+</section>
+
+
+<!-- Gallery Section -->
+<section id="gallery" class="bg-soft">
+    <h2 class="section-title">Product Gallery</h2>
+    <div class="gallery-container">
+        {% for g in gallery %}
+        <img src="{{ url_for('static', filename='uploads/' + g.image) }}" width="150" alt="Gallery Image">
+        {% endfor %}
+    </div>
+</section>
+
+<section id="dealers" class="bg-soft">
+    <h2 class="section-title">Our Authorized Dealers</h2>
+
+    {% for d in dealers %}
+    <h3>{{ d.name }} - {{ d.location }} - {{ d.contact }}</h3>
+    {% endfor %}
+</section>
+
+<!-- Our Delivery Process Section -->
+<section id="delivery">
+    <h2 class="section-title">Our Delivery Process</h2>
+    <div class="steps">
+        <div class="step"><i class="fas fa-clipboard-list"></i><h3>Place Order</h3><p>Add items and checkout via WhatsApp</p></div>
+        <div class="step"><i class="fas fa-check-circle"></i><h3>Confirmation</h3><p>We verify within 2 hours</p></div>
+        <div class="step"><i class="fas fa-box-open"></i><h3>Dispatch</h3><p>Securely packed for transit</p></div>
+        <div class="step"><i class="fas fa-home"></i><h3>Doorstep</h3><p>Delivery in 1-3 business days</p></div>
+    </div>
+    <div style="margin-top: 1.5rem; text-align: center;"><p><i class="fas fa-truck"></i> Free delivery for orders above ₹1000 within Tirunelveli district</p></div>
+</section>
+
+<!-- Stock Section -->
+<section id="stock" class="bg-soft">
+    <h2 class="section-title">Current Stock Availability</h2>
+    {% for s in stock %}
+    <h3>{{ s.item }} - {{ s.status }}</h3>
+    {% endfor %}
+</section>
+
+<!-- Customer Reviews & Ratings Section -->
+<section id="reviews">
+    <h2>Customer Reviews & Ratings</h2>
+    <div class="reviews-container">
+         <div class="rating-summary">
+        <span class="big-rating">4.8</span>
+        <div><div style="font-size:1.2rem;"><i class="fas fa-star" style="color:#f4b740;"></i><i class="fas fa-star" style="color:#f4b740;"></i><i class="fas fa-star" style="color:#f4b740;"></i><i class="fas fa-star" style="color:#f4b740;"></i><i class="fas fa-star-half-alt" style="color:#f4b740;"></i></div><p>Based on 82 reviews</p></div>
+    </div>
+    <div class="review-grid">
+        <div class="review-card"><div class="reviewer"><i class="fas fa-user-circle"></i><div><h4>M. Karthik</h4><span>Hotel Owner</span></div></div><div class="stars">★★★★★</div><p>Excellent quality, fair prices. Regular supplier for our hotel for the past 3 years. Toor dal and rice are always fresh.</p><small>2 days ago</small></div>
+        <div class="review-card"><div class="reviewer"><i class="fas fa-user-circle"></i><div><h4>R. Selvi</h4><span>Home Maker</span></div></div><div class="stars">★★★★★</div><p>Toor dal and spices are always fresh. Trusted since 2018. Delivery is always on time and packaging excellent.</p><small>1 week ago</small></div>
+        <div class="review-card"><div class="reviewer"><i class="fas fa-user-circle"></i><div><h4>S. Abdul</h4><span>Restaurant Owner</span></div></div><div class="stars">★★★★☆</div><p>Quick delivery, good packaging. Slight delay once but overall very satisfied. Oil and sugar quality is great.</p><small>2 weeks ago</small></div>
+    </div>
+    </div>
+</section>
+
+<section id="contact" class="bg-soft">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="two-col">
+        <div class="contact-info">
+            <h3 style="color:var(--primary-deep); margin-bottom:1.5rem;">Get in Touch</h3>
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><strong>Address:</strong><br>28, Kamarajar Street, Sivagiri, Rayagiri, Tirunelveli - 627757</div></div>
+            <div class="info-item">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+                <strong>Phone:</strong><br>
+                Primary:
+                <a href="tel:+919500811617" style="color: #000000;">95008 11617</a><br>
+                Secondary:
+                <a href="tel:+919144483577" style="color: #000000;">91444 83577</a>
+            </div>
+            </div>
+            <div class="info-item"><i class="fas fa-envelope"></i><div><strong>Email:</strong><br>sptraders2010@gmail.com<br>orders@sptraders.com</div></div>
+            <div class="info-item"><i class="fas fa-clock"></i><div><strong>Hours:</strong><br>Mon-Sat 9:00 AM - 7:00 PM<br>Sunday Closed</div></div>
+            <div class="info-item"><i class="fas fa-file-invoice"></i><div><strong>GST:</strong><br>33BFOPT7513D1ZA</div></div>
+        </div>
+        <div class="map-placeholder" id="mapPlaceholder"><i class="fas fa-map-marked-alt fa-2x" style="margin-bottom:0.8rem;"></i><p>📍 Click to view location</p><p style="font-size:0.8rem;">28, Kamarajar Street, Sivagiri</p></div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">About Sree Ponnatchiamman Traders</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:center;">
+        <div><p style="font-size:1rem; margin-bottom:0.8rem;">Founded in 2010, we have grown to become one of the most trusted trading partners in Tirunelveli district.</p><p style="font-size:0.9rem;">We provide quality provisions & groceries across Tamil Nadu. With over a decade of experience, we have built strong relationships with customers and dealers through fair pricing and reliable service.</p></div>
+        <div style="background:white; padding:1.5rem; border-radius:32px;"><h3 style="color:var(--primary-deep);">Our Mission</h3><p style="font-size:0.9rem;">To provide the highest quality products at competitive prices while maintaining the trust and satisfaction of our customers.</p></div>
+    </div>
+    <div class="about-stats">
+        <div class="about-stat"><strong>14+</strong><span>Years</span></div>
+        <div class="about-stat"><strong>500+</strong><span>Products</span></div>
+        <div class="about-stat"><strong>200+</strong><span>Customers</span></div>
+        <div class="about-stat"><strong>15+</strong><span>Dealers</span></div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col"><h3>Sree Ponnatchiamman Traders</h3><p>Quality products, reliable service — since 2010. GST: 33BFOPT7513D1ZA</p></div>
+        <div class="footer-col"><h3>Quick Links</h3><a class="footer-link" data-section="home">Home</a><a class="footer-link" data-section="product">Product</a><a class="footer-link" data-section="gallery">Gallery</a><a class="footer-link" data-section="dealers">Dealers</a><a class="footer-link" data-section="delivery">Delivery</a></div>
+        <div class="footer-col"><h3>Info</h3><a class="footer-link" data-section="stock">Stock</a><a class="footer-link" data-section="reviews">Reviews</a><a class="footer-link" data-section="contact">Contact</a><a class="footer-link" data-section="about">About</a></div>
+        <div class="footer-col"><h3>Contact</h3><p></i><a href="tel:+919500811617">95008 11617</a></p><p></i><a href="tel:+919144483577">91444 83577</a></p><p>28, Kamarajar St, Sivagiri</p></div>
+    </div>
+    <div class="copyright"><p>© 2025 Sree Ponnatchiamman Traders · All Rights Reserved · Sivagiri, Tirunelveli</p></div>
+</footer>
+<script>
+    (function() {
+        // ---------- mock data (since no flask) ----------
+        const galleryImages = [
+            'https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=200&h=150&fit=crop',
+            'https://images.unsplash.com/photo-1589928186547-7e6442b8e6b6?w=200&h=150&fit=crop',
+            'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200&h=150&fit=crop',
+            'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=200&h=150&fit=crop',
+        ];
+        const dealers = [
+            { name: 'Sri Murugan Store', location: 'Tenkasi', contact: '98765 4321' },
+            { name: 'Ponnu General', location: 'Sivagiri', contact: '98765 0000' },
+        ];
+        const stockItems = [
+            { item: 'Toor dal ( Premium )', status: '✅ In stock (120 bags)' },
+            { item: 'Fortune Sunflower Oil', status: '✅ In stock (50 tins)' },
+            { item: 'Idly Rice (Ponni)', status: '⚠️ Limited stock' },
+        ];
+        const reviews = [
+            { name: 'M. Karthik', role: 'Hotel Owner', rating: 5, text: 'Excellent quality, fair prices. Regular supplier for our hotel for the past 3 years. Toor dal and rice are always fresh.', days: '2 days ago' },
+            { name: 'R. Selvi', role: 'Home Maker', rating: 5, text: 'Toor dal and spices are always fresh. Trusted since 2018. Delivery is always on time and packaging excellent.', days: '1 week ago' },
+            { name: 'S. Abdul', role: 'Restaurant Owner', rating: 4, text: 'Quick delivery, good packaging. Slight delay once but overall very satisfied. Oil and sugar quality is great.', days: '2 weeks ago' },
+        ];
+
+        function renderDynamic() {
+            // gallery
+            const galleryDiv = document.getElementById('dynamicGallery');
+            if (galleryDiv) {
+                galleryDiv.innerHTML = galleryImages.map(url => `<img src="${url}" alt="gallery" style="width:100%; height:180px; object-fit:cover; border-radius:30px;">`).join('');
+            }
+
+            // dealers
+            const dealerDiv = document.getElementById('dealerList');
+            if (dealerDiv) {
+                dealerDiv.innerHTML = dealers.map(d => `<p style="background:white; margin:0.5rem 0; padding:1rem; border-radius:60px;"><i class="fas fa-store" style="color:var(--primary-brick); margin-right:10px;"></i>${d.name} - ${d.location} - ${d.contact}</p>`).join('');
+            }
+
+            // stock
+            const stockDiv = document.getElementById('stockList');
+            if (stockDiv) {
+                stockDiv.innerHTML = stockItems.map(s => `<p style="background:white; padding:1rem 2rem; border-radius:60px; margin-bottom:0.8rem;"><i class="fas fa-cubes"></i> ${s.item} — ${s.status}</p>`).join('');
+            }
+
+            // reviews
+            const reviewGrid = document.getElementById('reviewGrid');
+            if (reviewGrid) {
+                reviewGrid.innerHTML = reviews.map(r => {
+                    let stars = '';
+                    for (let i=0; i<5; i++) stars += (i < r.rating) ? '★' : '☆';
+                    return `<div class="review-card"><div class="reviewer"><i class="fas fa-user-circle"></i><div><h4>${r.name}</h4><span>${r.role}</span></div></div><div class="stars">${stars}</div><p>${r.text}</p><small>${r.days}</small></div>`;
+                }).join('');
+            }
+        }
+
+        // ---------- cart state ----------
+        let cart = [];
+        function updateCartUI() {
+            const countEl = document.getElementById('cartCount');
+            const listEl = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotal');
+            if (countEl) countEl.innerText = cart.reduce((acc, i) => acc + i.qty, 0);
+
+            if (listEl) {
+                if (cart.length === 0) listEl.innerHTML = '<li>Cart is empty</li>';
+                else {
+                    listEl.innerHTML = cart.map((item, idx) => `<li><span>${item.name} x${item.qty}</span> <span>₹${item.price * item.qty}</span> <i class="fas fa-trash" style="color:red; cursor:pointer;" data-index="${idx}"></i></li>`).join('');
+                    // attach delete
+                    document.querySelectorAll('.fa-trash').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const index = e.target.getAttribute('data-index');
+                            cart.splice(index, 1);
+                            updateCartUI();
+                        });
+                    });
+                }
+            }
+            const total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            if (totalEl) totalEl.innerText = `Total: ₹${total}`;
+        }
+
+        // sample products to add
+        const sampleProducts = [
+            { name: 'Toor dal (1kg)', price: 120 },
+            { name: 'Idly Rice (5kg)', price: 250 },
+        ];
+
+        function addRandomToCart() {
+            const prod = sampleProducts[Math.floor(Math.random() * sampleProducts.length)];
+            const existing = cart.find(i => i.name === prod.name);
+            if (existing) existing.qty++;
+            else cart.push({ ...prod, qty: 1 });
+            updateCartUI();
+        }
+
+        // ---------- event listeners ----------
+        document.addEventListener('DOMContentLoaded', function() {
+            renderDynamic();
+
+            // mobile menu
+            const toggle = document.getElementById('menuToggle');
+            const menu = document.getElementById('navMenu');
+            if (toggle) toggle.addEventListener('click', () => menu.classList.toggle('show'));
+
+            // nav active & scroll
+            const navLinks = document.querySelectorAll('.nav-link, .footer-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = link.getAttribute('data-section');
+                    if (sectionId) {
+                        const target = document.getElementById(sectionId);
+                        if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    // update active class
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    const activeNav = Array.from(document.querySelectorAll('.nav-link')).find(l => l.getAttribute('data-section') === sectionId);
+                    if (activeNav) activeNav.classList.add('active');
+                    if (menu.classList.contains('show')) menu.classList.remove('show');
+                });
+            });
+
+            // cart sidebar
+            const cartIcon = document.getElementById('cartIcon');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const closeCart = document.getElementById('closeCart');
+            if (cartIcon) cartIcon.addEventListener('click', () => cartSidebar.classList.add('open'));
+            if (closeCart) closeCart.addEventListener('click', () => cartSidebar.classList.remove('open'));
+
+            // hero buttons
+            document.getElementById('placeOrderHero')?.addEventListener('click', ()=>{
+                addRandomToCart();
+                cartSidebar.classList.add('open');
+            });
+            document.getElementById('viewProductsHero')?.addEventListener('click', ()=>{
+                document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // whatsapp checkout
+            document.getElementById('whatsappCheckout')?.addEventListener('click', ()=>{
+                if (cart.length === 0) { alert('Cart empty'); return; }
+                let msg = 'Order from SPTraders:%0A';
+                cart.forEach(i => { msg += `${i.name} x${i.qty} - ₹${i.price*i.qty}%0A`; });
+                const total = cart.reduce((acc,i)=>acc+(i.price*i.qty),0);
+                msg += `Total: ₹${total}%0A Thank you!`;
+                window.open(`https://wa.me/919500811617?text=${msg}`, '_blank');
+            });
+
+            // map placeholder click
+            document.getElementById('mapPlaceholder')?.addEventListener('click', ()=>{
+                window.open('https://maps.google.com/?q=28+Kamarajar+Street+Sivagiri+Tirunelveli', '_blank');
+            });
+        });
+    })();
+</script>
+
+</body>
+</html>

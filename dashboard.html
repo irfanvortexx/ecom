@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard – Sree Ponnatchiamman Traders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --brick: #b64b2c;
+            --deep: #8b3c23;
+            --gold: #e8a83a;
+            --bg: #f5f0eb;
+            --sidebar-bg: #1e1410;
+            --sidebar-w: 270px;
+            --card: #fff;
+            --text: #2e2a28;
+            --muted: #7a7370;
+            --border: #ebe5df;
+            --danger: #c0392b;
+            --success: #27ae60;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--sidebar-bg);
+            position: fixed;
+            top: 0; left: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 1.8rem 1.5rem 1.2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .sidebar-logo h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .sidebar-logo span {
+            color: rgba(255,255,255,0.45);
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .sidebar-section {
+            padding: 1.2rem 0.8rem 0.4rem;
+        }
+
+        .sidebar-section-label {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0 0.7rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.65rem 0.9rem;
+            border-radius: 10px;
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background: rgba(232,168,58,0.12);
+            color: var(--gold);
+        }
+
+        .sidebar-link .icon {
+            font-size: 1.1rem;
+            width: 22px;
+            text-align: center;
+        }
+
+        .sidebar-counts {
+            margin-left: auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 1px 8px;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            background: rgba(182,75,44,0.15);
+            border: 1px solid rgba(182,75,44,0.3);
+            border-radius: 10px;
+            color: #e07a61;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(182,75,44,0.3);
+            color: #fff;
+        }
+
+        /* ===== MAIN ===== */
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            padding: 2rem 2.5rem;
+            max-width: calc(100% - var(--sidebar-w));
+        }
+
+        /* ===== SECTIONS (show/hide) ===== */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            color: var(--text);
+        }
+
+        .page-header p {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-top: 0.25rem;
+        }
+
+        /* ===== STATS STRIP ===== */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card .label {
+            color: var(--muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: var(--brick);
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .card-body { padding: 1.5rem; }
+
+        /* ===== FORM ===== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-grid.single { grid-template-columns: 1fr; }
+        .form-grid.triple { grid-template-columns: 1fr 1fr 1fr; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .form-group.span2 { grid-column: span 2; }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        input, select, textarea {
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.92rem;
+            color: var(--text);
+            background: #fafafa;
+            transition: border 0.18s, box-shadow 0.18s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--brick);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(182,75,44,0.1);
+        }
+
+        input[type="file"] {
+            padding: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1.4rem;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.18s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--brick);
+            color: #fff;
+        }
+
+        .btn-primary:hover { background: var(--deep); transform: translateY(-1px); }
+
+        .btn-danger {
+            background: transparent;
+            color: var(--danger);
+            border: 1.5px solid #f5c6c0;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-danger:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+        .btn-edit {
+            background: transparent;
+            color: #2980b9;
+            border: 1.5px solid #b8d4ea;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-edit:hover { background: #2980b9; color: #fff; border-color: #2980b9; }
+
+        /* ===== TABLE ===== */
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        thead th {
+            background: var(--bg);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: #fdf9f6; }
+
+        tbody td {
+            padding: 0.85rem 1rem;
+            color: var(--text);
+            vertical-align: middle;
+        }
+
+        .product-thumb {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .badge-green { background: #e6f7ed; color: #1e8449; }
+        .badge-red { background: #fce8e6; color: #c0392b; }
+
+        .actions-cell { display: flex; gap: 0.4rem; align-items: center; }
+
+        /* ===== GALLERY GRID ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            border: 1px solid var(--border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .gallery-del {
+            position: absolute;
+            top: 6px; right: 6px;
+            background: rgba(0,0,0,0.55);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s;
+            text-decoration: none;
+        }
+
+        .gallery-item:hover .gallery-del { opacity: 1; }
+
+        /* ===== EDIT MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2rem;
+            width: 95%;
+            max-width: 480px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: var(--text);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            justify-content: flex-end;
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+            padding: 0.6rem 1.2rem;
+        }
+
+        .btn-secondary:hover { background: #d5ccc5; }
+
+        /* ===== EMPTY STATE ===== */
+        .empty {
+            text-align: center;
+            padding: 3rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .empty .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <h2>Sree Ponnatchiamman Traders</h2>
+        <span>Admin Panel</span>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-section-label">Overview</div>
+        <button class="sidebar-link active" onclick="showSection('overview', this)">
+            <span class="icon">📊</span> Dashboard
+        </button>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-section-label">Manage</div>
+        <button class="sidebar-link" onclick="showSection('products', this)">
+            <span class="icon">📦</span> Products
+            <span class="sidebar-counts">{{ products|length }}</span>
+        </button>
+        <button class="sidebar-link" onclick="showSection('gallery', this)">
+            <span class="icon">🖼️</span> Gallery
+            <span class="sidebar-counts">{{ gallery|length }}</span>
+        </button>
+        <button class="sidebar-link" onclick="showSection('dealers', this)">
+            <span class="icon">🤝</span> Dealers
+            <span class="sidebar-counts">{{ dealers|length }}</span>
+        </button>
+        <button class="sidebar-link" onclick="showSection('stock', this)">
+            <span class="icon">📋</span> Stock
+            <span class="sidebar-counts">{{ stock|length }}</span>
+        </button>
+    </div>
+
+    <div class="sidebar-bottom">
+        <a href="/logout" class="logout-btn">
+            <span>🚪</span> Logout
+        </a>
+    </div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+
+    <!-- ===== OVERVIEW ===== -->
+    <div id="sec-overview" class="section active">
+        <div class="page-header">
+            <h1>Good day, Admin 👋</h1>
+            <p>Here's a quick overview of your store.</p>
+        </div>
+
+        <div class="stats-strip">
+            <div class="stat-card">
+                <span class="label">Products</span>
+                <span class="value">{{ products|length }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Gallery Images</span>
+                <span class="value">{{ gallery|length }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Dealers</span>
+                <span class="value">{{ dealers|length }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Stock Items</span>
+                <span class="value">{{ stock|length }}</span>
+            </div>
+        </div>
+
+        <!-- Quick recent products preview -->
+        <div class="card">
+            <div class="card-header">
+                <h3>Recent Products</h3>
+                <button class="btn btn-primary" style="padding:0.4rem 1rem;font-size:0.82rem;" onclick="showSection('products', null)">View All</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Subtitle</th>
+                            <th>Price (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in products[:5] %}
+                        <tr>
+                            <td>
+                                {% if p.image %}
+                                <img src="{{ url_for('static', filename='uploads/' + p.image) }}" class="product-thumb" alt="{{ p.name }}">
+                                {% else %}
+                                <div class="product-thumb" style="background:#f0e8e0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">📦</div>
+                                {% endif %}
+                            </td>
+                            <td><strong>{{ p.name }}</strong></td>
+                            <td style="color:var(--muted)">{{ p.subtitle }}</td>
+                            <td>₹{{ p.price }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4"><div class="empty"><div class="icon">📦</div>No products yet</div></td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PRODUCTS ===== -->
+    <div id="sec-products" class="section">
+        <div class="page-header">
+            <h1>Products</h1>
+            <p>Manage your product catalogue.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+            <div class="card-header"><h3>Add New Product</h3></div>
+            <div class="card-body">
+                <form method="POST" action="/admin/add-product" enctype="multipart/form-data">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input name="name" placeholder="e.g. Organic Rice" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subtitle / Description</label>
+                            <input name="subtitle" placeholder="e.g. Premium Quality">
+                        </div>
+                        <div class="form-group">
+                            <label>Price (₹)</label>
+                            <input name="price" type="number" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Product Image</label>
+                            <input type="file" name="image" accept="image/*" required>
+                        </div>
+                    </div>
+                    <div style="margin-top:1rem;">
+                        <button type="submit" class="btn btn-primary">➕ Add Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h3>All Products ({{ products|length }})</h3></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Subtitle</th>
+                            <th>Price (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in products %}
+                        <tr>
+                            <td>
+                                {% if p.image %}
+                                <img src="{{ url_for('static', filename='uploads/' + p.image) }}" class="product-thumb" alt="{{ p.name }}">
+                                {% else %}
+                                <div class="product-thumb" style="background:#f0e8e0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">📦</div>
+                                {% endif %}
+                            </td>
+                            <td><strong>{{ p.name }}</strong></td>
+                            <td style="color:var(--muted)">{{ p.subtitle }}</td>
+                            <td>₹{{ p.price }}</td>
+                            <td>
+                                <div class="actions-cell">
+                                    <button class="btn btn-edit" onclick="openEdit('{{ p._id }}','{{ p.name }}','{{ p.subtitle }}','{{ p.price }}')">✏️ Edit</button>
+                                    <a href="/admin/delete-product/{{ p._id }}" class="btn btn-danger" onclick="return confirm('Delete this product?')">🗑️ Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5"><div class="empty"><div class="icon">📦</div>No products yet. Add one above!</div></td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== GALLERY ===== -->
+    <div id="sec-gallery" class="section">
+        <div class="page-header">
+            <h1>Gallery</h1>
+            <p>Manage store gallery images.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+            <div class="card-header"><h3>Upload New Image</h3></div>
+            <div class="card-body">
+                <form method="POST" action="/admin/add-gallery" enctype="multipart/form-data">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Choose Image</label>
+                            <input type="file" name="image" accept="image/*" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Caption (optional)</label>
+                            <input name="caption" placeholder="e.g. Store Front">
+                        </div>
+                    </div>
+                    <div style="margin-top:1rem;">
+                        <button type="submit" class="btn btn-primary">📸 Upload Image</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h3>Gallery Images ({{ gallery|length }})</h3></div>
+            <div class="card-body">
+                {% if gallery %}
+                <div class="gallery-grid">
+                    {% for g in gallery %}
+                    <div class="gallery-item">
+                        <img src="{{ url_for('static', filename='uploads/' + g.image) }}" alt="Gallery">
+                        <a href="/admin/delete-gallery/{{ g._id }}" class="gallery-del" onclick="return confirm('Delete this image?')">🗑️ Delete</a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty"><div class="icon">🖼️</div>No gallery images yet.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DEALERS ===== -->
+    <div id="sec-dealers" class="section">
+        <div class="page-header">
+            <h1>Dealers</h1>
+            <p>Manage your dealer network.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+            <div class="card-header"><h3>Add New Dealer</h3></div>
+            <div class="card-body">
+                <form method="POST" action="/admin/add-dealer">
+                    <div class="form-grid triple">
+                        <div class="form-group">
+                            <label>Dealer Name</label>
+                            <input name="name" placeholder="e.g. Rajan Stores" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input name="location" placeholder="e.g. Chennai" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            <input name="contact" placeholder="e.g. 9876543210">
+                        </div>
+                    </div>
+                    <div style="margin-top:1rem;">
+                        <button type="submit" class="btn btn-primary">🤝 Add Dealer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h3>All Dealers ({{ dealers|length }})</h3></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d in dealers %}
+                        <tr>
+                            <td><strong>{{ d.name }}</strong></td>
+                            <td>📍 {{ d.location }}</td>
+                            <td>📞 {{ d.contact }}</td>
+                            <td>
+                                <a href="/admin/delete-dealer/{{ d._id }}" class="btn btn-danger" onclick="return confirm('Delete this dealer?')">🗑️ Delete</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4"><div class="empty"><div class="icon">🤝</div>No dealers added yet.</div></td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== STOCK ===== -->
+    <div id="sec-stock" class="section">
+        <div class="page-header">
+            <h1>Stock</h1>
+            <p>Track inventory and availability.</p>
+        </div>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header"><h3>Add Stock Item</h3></div>
+        <div class="card-body">
+            <form method="POST" action="/admin/add-stock">
+                <div class="form-grid triple">
+                    <!-- Item Name -->
+                    <div class="form-group">
+                        <label>Item Name</label>
+                        <input name="item" placeholder="e.g. Basmati Rice" required>
+                    </div>
+
+                    <!-- Quantity (kg) -->
+                    <div class="form-group">
+                        <label>Quantity (kg)</label>
+                        <input name="quantity_kg" placeholder="e.g. 500">
+                    </div>
+
+                    <!-- Status -->
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select name="status">
+                            <option>Available</option>
+                            <option>Out of Stock</option>
+                            <option>Low Stock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-top:1rem;">
+                    <button type="submit" class="btn btn-primary">📋 Add to Stock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+        <div class="card">
+            <div class="card-header"><h3>Stock List ({{ stock|length }})</h3></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Quantity (kg)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in stock %}
+                        <tr>
+                            <td><strong>{{ s.item }}</strong></td>
+                            <td>
+                                {% if s.quantity_kg %}
+                                    ⚖️ {{ s.quantity_kg }} kg
+                                {% else %}
+                                    <span style="color:var(--muted)">—</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if s.status == 'Available' %}
+                                    <span class="badge badge-green">✅ Available</span>
+                                {% elif s.status == 'Out of Stock' %}
+                                    <span class="badge badge-red">❌ Out of Stock</span>
+                                {% else %}
+                                    <span class="badge" style="background:#fff3cd;color:#856404;">⚠️ Low Stock</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="/admin/delete-stock/{{ s._id }}" class="btn btn-danger" onclick="return confirm('Delete this stock item?')">🗑️ Delete</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4"><div class="empty"><div class="icon">📋</div>No stock items yet.</div></td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- ===== EDIT PRODUCT MODAL ===== -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <h3>✏️ Edit Product</h3>
+        <form method="POST" id="editForm" enctype="multipart/form-data">
+            <div class="form-grid" style="gap:0.9rem;">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input name="name" id="editName" required>
+                </div>
+                <div class="form-group">
+                    <label>Subtitle</label>
+                    <input name="subtitle" id="editSubtitle">
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input name="price" id="editPrice" type="number" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>New Image (optional)</label>
+                    <input type="file" name="image" accept="image/*">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeEdit()">Cancel</button>
+                <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // ===== SIDEBAR NAV =====
+    function showSection(name, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+        document.getElementById('sec-' + name).classList.add('active');
+        if (btn) btn.classList.add('active');
+        else {
+            // find matching button by onclick content
+            document.querySelectorAll('.sidebar-link').forEach(l => {
+                if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'" + name + "'")) {
+                    l.classList.add('active');
+                }
+            });
+        }
+    }
+
+    // ===== EDIT MODAL =====
+    function openEdit(id, name, subtitle, price) {
+        document.getElementById('editForm').action = '/admin/edit-product/' + id;
+        document.getElementById('editName').value = name;
+        document.getElementById('editSubtitle').value = subtitle;
+        document.getElementById('editPrice').value = price;
+        document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEdit() {
+        document.getElementById('editModal').classList.remove('open');
+    }
+
+    // Close modal on overlay click
+    document.getElementById('editModal').addEventListener('click', function(e) {
+        if (e.target === this) closeEdit();
+    });
+</script>
+
+</body>
+</html>
